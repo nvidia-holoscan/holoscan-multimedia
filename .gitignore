@@ -1,0 +1,30 @@
+# CMake build artifacts
+build/
+.cmake/
+
+# HoloHub CLI tools (auto-downloaded by the holohub wrapper on first run)
+.holohub/
+
+# Container HOME-mapped junk (dev container sets HOME=/workspace/multimedia)
+.local/
+.cupy/
+.cache/
+.bash_history
+.python_history
+.ngc/
+.nv/
+
+# Python packaging artifacts
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Local working notes. Deliberately untracked: this repository is open source and the progress
+# file records internal tracker references and branch names that must not be published.
+PROGRESS.md

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+navigation:
+  - page: Overview
+    path: ../../README.md
+    slug: overview
+  - section: Operators
+    slug: operators
+    skip-slug: true
+    contents:
+      - page: Video Decoder Operator
+        path: ../../operators/video_decoder_op/README.md
+        slug: video-decoder
+      - page: Video Encoder Operator
+        path: ../../operators/video_encoder_op/README.md
+        slug: video-encoder
+  - section: Applications
+    slug: applications
+    skip-slug: true
+    contents:
+      - page: H.264 Decode Example
+        path: ../../applications/h264_decode_example/README.md
+        slug: h264-decode-example
+      - page: H.264 Encode Example
+        path: ../../applications/h264_encode_example/README.md
+        slug: h264-encode-example

@@ -1,0 +1,40 @@
+Holoscan Multimedia
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This product includes software from nv-codec-headers (ffnvcodec),
+version n13.0.19.1:
+
+  https://github.com/FFmpeg/nv-codec-headers
+
+The nv-codec-headers files consumed by this product include the following
+copyright notices:
+
+  Copyright (c) 2016
+  Copyright (c) 2010-2024 NVIDIA Corporation
+
+Those files are provided under the MIT License:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+== Development-only tools (not distributed) ==
+
+Holoscan CLI (https://github.com/nvidia-holoscan/holoscan-cli)
+Version holoscan-cli[create]==5.1.0rc1 (the default pin in ./holoscan_multimedia, installed from https://pypi.nvidia.com by the wrapper and the development image).
+Licensed under Apache-2.0 (https://github.com/nvidia-holoscan/holoscan-cli/blob/9253c658ad6f92c63ecc7181c11ae179c1d3301e/LICENSE); the create extra installs cookiecutter, jsonschema and referencing under their own licenses.
+Used only to build, test, run and package this module. It is not installed by the holoscan-multimedia package or wheel.

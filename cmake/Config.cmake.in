@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+
+# The exported targets name the SDK and CUDA targets they link, which the export file does not
+# create: a static library carries its link dependencies into the consumer's link line. Find them
+# here, so a consumer needs nothing beyond find_package(holoscan-multimedia).
+include(CMakeFindDependencyMacro)
+if(NOT TARGET holoscan::core OR NOT TARGET holoscan::sensor_io)
+  find_dependency(holoscan 5.1 COMPONENTS core sensor_io)
+endif()
+find_dependency(CUDAToolkit)
+
+include("${CMAKE_CURRENT_LIST_DIR}/@ARG_EXPORT_NAME@.cmake")
+check_required_components(@ARG_NAME@)

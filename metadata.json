@@ -1,0 +1,61 @@
+{
+  "$schema": "urn:holohub:module:v2",
+  "module": {
+    "name": "holoscan-multimedia",
+    "version": "1.0.0",
+    "description": "Hardware-accelerated video encode, decode, and recording components for Holoscan pipelines.",
+    "authors": [
+      {
+        "name": "Ankita Mukherjea",
+        "affiliation": "NVIDIA"
+      }
+    ],
+    "license": "Apache-2.0",
+    "language": [
+      "C++"
+    ],
+    "namespace": {
+      "cpp": "holoscan::multimedia",
+      "python": "holoscan.multimedia"
+    },
+    "holoscan_sdk": {
+      "minimum_required_version": "5.1.0",
+      "tested_versions": []
+    },
+    "platforms": [
+      "x86_64",
+      "aarch64"
+    ],
+    "tags": [
+      "Video",
+      "Codec",
+      "Encoding",
+      "Decoding",
+      "Recording",
+      "H.264",
+      "HEVC",
+      "NVENC",
+      "NVDEC"
+    ],
+    "source_repository": "https://github.com/nvidia-holoscan/holoscan-multimedia",
+    "operator_names": [
+      "video_decoder_op",
+      "video_encoder_op"
+    ],
+    "dockerfile": "Dockerfile",
+    "binary_packages": {
+      "debian": "holoscan-multimedia",
+      "pypi": "holoscan-multimedia-cu13",
+      "install_commands": [
+        "pip install holoscan-multimedia-cu13"
+      ]
+    },
+    "documentation": {
+      "readme": "README.md"
+    },
+    "testing": {
+      "cpp": "ctest",
+      "python": "pytest"
+    }
+  }
+}

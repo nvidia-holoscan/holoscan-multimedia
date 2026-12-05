@@ -1,0 +1,46 @@
+{
+    "$schema": "urn:holohub:application:v1",
+    "application": {
+        "name": "h264_encode_example",
+        "description": "Transcodes an H.264 Annex-B elementary stream on NVDEC and NVENC and writes the result to a file, demonstrating VideoEncoderOp end to end.",
+        "authors": [
+            {
+                "name": "Arun Patole",
+                "affiliation": "NVIDIA"
+            }
+        ],
+        "language": [
+            "C++"
+        ],
+        "version": "0.1.0",
+        "changelog": {
+            "0.1.0": "Initial example: NVDEC decode, NVENC encode, Annex-B file output."
+        },
+        "holoscan_sdk": {
+            "minimum_required_version": "5.1.0",
+            "tested_versions": []
+        },
+        "platforms": [
+            "x86_64",
+            "aarch64"
+        ],
+        "tags": [
+            "Video",
+            "Encode",
+            "NVENC",
+            "H.264"
+        ],
+        "ranking": 3,
+        "requirements": {},
+        "default_mode": "default",
+        "modes": {
+            "default": {
+                "description": "Run the C++ transcode pipeline",
+                "run": {
+                    "command": "<holohub_app_bin>/h264_encode_example",
+                    "workdir": "holohub_app_bin"
+                }
+            }
+        }
+    }
+}

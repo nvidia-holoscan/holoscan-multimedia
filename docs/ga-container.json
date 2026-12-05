@@ -1,0 +1,3 @@
+{
+  "planned_sdk_image": "nvcr.io/nvidia/clara-holoscan/holoscan:v5.1.0-cuda13"
+}

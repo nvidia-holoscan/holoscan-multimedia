@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "holoscan-multimedia-cu13"
+version = "1.0.0"
+description = "Video encode, decode, and recording components for Holoscan pipelines."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Ankita Mukherjea" },
+]
+requires-python = ">=3.12"
+
+dependencies = ["holoscan-core-cu13==5.1.0"]
+
+[project.entry-points."holoscan.modules"]
+multimedia = "holoscan_multimedia"
+
+[tool.scikit-build]
+cmake.version = ">=4.0"
+# Build only what the wheel needs: turn off test and app subprojects, and
+# turn off the deb option (which is build-type-driven, not wheel-driven).
+cmake.args = [
+    "-DHOLOSCAN_MULTIMEDIA_BUILD_TESTING=OFF",
+    "-DHOLOSCAN_MULTIMEDIA_BUILD_ALL=OFF",
+    "-DHOLOSCAN_MULTIMEDIA_BUILD_PYTHON=ON",
+    "-DOP_video_decoder_op=OFF",
+    "-DOP_video_encoder_op=OFF",
+]
+# Wheel content comes from CMake install rules. Use *relative* DESTINATIONs in
+# install(...) calls — scikit-build-core stages those into the wheel root.
+# Setting wheel.install-dir = "/" would require the experimental flag.
+wheel.packages = []
+install.components = ["holoscan-wheel-multimedia"]
+
+# CLI 5 resolves explicit CLI/environment CUDA overrides before this default.
+[tool.holoscan]
+cuda = 13
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# build*/, dist/ are CMake/wheel outputs; .local/, .cache/, .cupy/ are
+# dev-container HOME junk.
+exclude = [
+    "build*",
+    "dist",
+    ".cache",
+    ".local",
+    ".cupy",
+]
+
+# Host-side CI runs before entering the SDK image and still uses Python 3.10.
+# Keep its compatibility independent of the Python 3.12 module facade.
+[tool.ruff.per-file-target-version]
+"internal/**/*.py" = "py310"
+"tools/**/*.py" = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+ignore = ["E501", "UP007"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["holoscan"]

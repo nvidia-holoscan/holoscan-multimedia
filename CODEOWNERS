@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Code owners for Holoscan Multimedia.
+# Each line maps a path pattern to the reviewers required for changes under it.
+# The last matching pattern wins.
+
+# Default owner for everything in the repository.
+*                       @amukherjea
+
+# Build, packaging, and CI.
+/CMakeLists.txt         @amukherjea
+/pyproject.toml         @amukherjea
+/Dockerfile             @amukherjea
+/pkg/                   @amukherjea
+/internal/              @amukherjea
+/tools/                 @amukherjea
+
+# Operators.
+/operators/             @amukherjea
+
+# Documentation.
+/README.md              @amukherjea
+/DEVELOPER.md           @amukherjea
+/CONTRIBUTING.md        @amukherjea
